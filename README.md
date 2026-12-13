@@ -159,3 +159,7 @@ prepare.py は SMTP 送信停止を確認し、専用ユーザーを作成する
 新規は 202、同じ source と event_id の再送は 200。処理は非同期で、結果は PoC Alarm と Incident の Work notes で確認する。テストデータは検証用に残る。
 
 接続先の設定後、全ケースの実行には `LIVE_MOCK=1 RUN_PDI=1 python -m pytest -q tests/test_pdi.py` を使用する。LIVE_MOCK を省略すると unknown のみと拒否テストを実行する。外部 API 未設定時は予約ドメイン health.invalid への通信失敗を検証する。[Render 公開手順](docs/render.md)で接続後、LIVE_MOCK=1 を追加すると全ケースを実行できる。[詳細設計](docs/design.md)
+
+## ライセンス
+
+[MIT License](LICENSE)
