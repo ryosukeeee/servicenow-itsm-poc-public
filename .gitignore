@@ -1,0 +1,20 @@
+.DS_Store
+.now/
+dist/
+node_modules/
+target/
+*.tsbuildinfo
+.jest_cache
+.env*
+*.log
+*.pem
+*.key
+.credentials/
+
+.vscode/
+__pycache__/
+.pytest_cache/
+.venv/
+
+# Generated independently by each installation
+/src/fluent/generated/keys.ts
