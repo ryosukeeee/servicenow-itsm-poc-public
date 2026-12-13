@@ -1,4 +1,4 @@
-"""Provision locked test identities on the test PDI."""
+"""Provision only a locked synthetic recipient on the test PDI."""
 import os
 import re
 from urllib.parse import urlsplit
@@ -25,21 +25,17 @@ def guard():
         raise RuntimeError("Outbound mail must be disabled")
 
 
-def provision(name, address):
+if __name__ == "__main__":
+    guard()
+    name = "itops.poc.test"
+    address = "itops@example.invalid"
     rows = table("sys_user", "user_name="+name, "email")
     if not rows:
         res = session.post(base+"now/table/sys_user", json={
-            "user_name":name, "last_name":name, "email":address,
+            "user_name":name, "last_name":"ITOPS TEST", "email":address,
             "active":True, "locked_out":True, "notification":"2"
         }, timeout=20)
         res.raise_for_status()
     if table("sys_user", "user_name="+name, "email") != [{"email": address}]:
         raise RuntimeError("Unexpected test recipient")
     print("Test recipient verified")
-
-
-if __name__ == "__main__":
-    guard()
-    provision("itops.poc.test", "itops@example.invalid")
-    for role in ("user", "developer"):
-        provision("itops.poc."+role, os.environ["POC_"+role.upper()+"_EMAIL"])
